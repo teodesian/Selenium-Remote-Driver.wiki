@@ -1,0 +1,7 @@
+To automate chrome:
+
+- Install the Chrome browser (in default location preferably) 
+- Get the Chrome server from http://code.google.com/p/chromium/downloads/list. Look for a file named chromedriver_win_XXXX.zip, where XXXX is the version number (if you're not own win look for appropriately named file). 
+- Extract chromedriver.exe in to the directory where your selenium-server-standalone jar file is. 
+- cd to that directory in command line & type: ```java -Dwebdriver.chrome.driver="chromedriver.exe" -jar selenium-server-standalone-2.20.0.jar```
+- In your script, pass 'browser_name' as 'chrome' for desired capabilities. 
