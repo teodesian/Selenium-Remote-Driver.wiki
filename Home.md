@@ -1,2 +1,2 @@
-[[Getting Started with Selenium::Remote::Driver]
+[[Getting Started with Selenium::Remote::Driver]]
 [[Test Coverage]]
