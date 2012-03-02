@@ -6,6 +6,7 @@ IE SSL cert override
 $driver->get("javascript:document.getElementById('overridelink').click()");
 ```
 
+--------------------------------------------------------------------------------------------
 IE file upload
 --------------
 ```
@@ -13,6 +14,32 @@ $driver->find_element($objXId)->send_keys($objValue);
 ```
 Here, $objXId is the file input element & $objValue is the full path to the file that you're uploading
 
+---------------------------------------------------------------------------------------------
+Workarounds for click sometimes not working on IE
+-------------------------------------------------
+To click link/object send "\n"
+```
+$driver->find_element($object, "<locator type>")->send_keys("\n");
+```
+or
+```
+use Selenium::Remote::WDKeys;
+...
+$driver->find_element($object, "<locator type>")->send_keys(KEYS->{'enter'});
+```
+
+To generate onclick events on "radio" & "checkbox", send " ":
+```
+# notice the extra space between the quotes
+$driver->find_element("$objName", "<locator_type>")->send_keys(" ");  # simulates focus & spacebar
+```
+
+To focus on an element:
+```
+$driver->find_element("$objName", "<locator_type>")->send_keys("");  # send blank value
+```
+
+------------------------------------------------------------------------------------------------
 Inject JS
 ---------
 Sometimes you want to inject some JS to the existing page, for e.g. to add json support to do some processing. In our particular case, we offload all XPATH based table processing to javascript on the page, which we inject at run time. This way you can speed up processing of data as you minimize the back & forth between the bindings & the remote server.
@@ -29,6 +56,7 @@ $driver->execute_script($js);
 ```
 In the above sample script what you're doing is modifying the DOM & injecting json2.js.
 
+---------------------------------------------------------------------------------------------
 Wait For Page To Load
 ---------------------
 ```
@@ -42,8 +70,8 @@ sub wait_for_page_to_load
     do {
         sleep ($sleeptime/1000);      # Sleep for the given sleeptime
         $timeout = $timeout - $sleeptime;
-    } while ( ($remote_driver->execute_script("return document.readyState") ne 'complete') && ($timeout > 0) ) ;
-    If ($remote_driver->execute_script("return document.readyState") eq 'complete') {
+    } while (($driver->execute_script("return document.readyState") ne 'complete') && ($timeout > 0));
+    if ($driver->execute_script("return document.readyState") eq 'complete') {
          $ret = 1;
     }
     return $ret;
