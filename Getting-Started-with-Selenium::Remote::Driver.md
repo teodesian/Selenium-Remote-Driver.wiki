@@ -22,7 +22,7 @@ Setting up the server
 - Download Selenium standalone server from [http://code.google.com/p/selenium/downloads/list](http://code.google.com/p/chromium/downloads/list). Look for a file named ```selenium-server-standalone-XXX.jar```, where XXX is a version number like 2.20.0. For this exercise let us assume you have downloaded the server in to **c:\selenium.**
 - Start the server & see every thing works fine. To do that: 
  * launch command prompt & go to c:\selenium directory
- * type ```java -jar selenium-server-standalone-2.20.0.jar"
+ * type ```java -jar selenium-server-standalone-2.20.0.jar```
  * the console output should be something like this:
 ```
 C:\selenium> java -jar selenium-server-standalone-2.20.0.jar
