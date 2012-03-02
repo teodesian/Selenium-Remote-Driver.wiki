@@ -49,6 +49,16 @@ Installing Selenium::Remote::Driver
 - Install Selenium::Remote::Driver module from CPAN using your preferred method. But if this is the first time installing any modules from CPAN, you can do so in the following way: 
  * If you're using ActivePerl type the following on command line: ```ppm install Selenium::Remote::Driver``` 
  * Or you can install directly via cpan from command line: ```perl -MCPAN -e "install Selenium::Remote::Driver"```
+- If you want to install it directly from github, you can follow these steps:
+ * This assumes you have nmake & git installed 
+```
+ git clone git://github.com/aivaturi/Selenium-Remote-Driver.git
+ cd Selenium-Remote-Driver
+ perl Makefile.PL
+ nmake 
+ nmake test
+ nmake install
+```
 
 Verify that everything is fine
 ------------------------------
