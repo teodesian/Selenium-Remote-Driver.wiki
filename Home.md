@@ -2,8 +2,9 @@
 
 **Chrome browser setup** : [[Chrome browser automation]]
 
-**Test Coverage**        : [[Test Coverage]] 
+**Example useful snippets** : [[Example Snippets]]
 
+**Test Coverage**        : [[Test Coverage]] 
 
 
 
