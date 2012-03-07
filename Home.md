@@ -4,7 +4,9 @@
 
 **Example useful snippets** : [[Example Snippets]]
 
-**Test Coverage**        : [[Test Coverage]] 
+**Test Coverage**        : [[Test Coverage]]
+
+**Contribution Guide**  : [[Contribution Guide]] 
 
 
 
