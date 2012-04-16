@@ -8,15 +8,4 @@
 
 [[Contribution Guide]] 
 
-
-
-
-
-
-
-
-
-
-
-
-
+[[Building and Releasing with Dist::Zilla]]
