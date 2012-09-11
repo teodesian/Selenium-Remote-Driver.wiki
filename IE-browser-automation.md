@@ -4,7 +4,7 @@ IE browser automation
 - Download & use IEDriverServer_Win32_XXXX.zip to driver 32-bit Internet explorer
 - Download & use IEDriverServer_x64_XXXX.zip to driver 64-bit Internet explorer
 - Extract proper (32-bit or 64-bit) IEDriverServer.exe in to the directory where your selenium-server-standalone jar file is.
-- cd to that directory in command line & type: java -Dwebdriver.ie.driver="IEDriverServer.exe" -jar selenium-server-standalone-XXXX.jar
+- cd to that directory in command line & type: ```java -Dwebdriver.ie.driver="IEDriverServer.exe" -jar selenium-server-standalone-XXXX.jar```
 - In your script, pass 'browser_name' as 'internet explorer' for desired capabilities. for e.g.
 ```
 my $driver = new Selenium::Remote::Driver('browser_name' => 'internet explorer');
