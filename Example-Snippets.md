@@ -7,7 +7,7 @@ $driver->get("javascript:document.getElementById('overridelink').click()");
 ```
 
 --------------------------------------------------------------------------------------------
-IE file upload
+File upload
 --------------
 ```
 $driver->find_element($objXId)->send_keys($objValue);
