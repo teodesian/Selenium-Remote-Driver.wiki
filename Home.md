@@ -1,6 +1,9 @@
 [[Getting Started with Selenium::Remote::Driver]]
 
+[[IE browser automation]]
+
 [[Chrome browser automation]]
+
 
 [[Example Snippets]]
 
