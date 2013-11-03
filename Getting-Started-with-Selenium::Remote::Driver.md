@@ -41,7 +41,7 @@ INFO: Launching a standalone server
 205 [main] INFO org.openqa.jetty.http.SocketListener - Started SocketListener on 0.0.0.0:4444
 205 [main] INFO org.openqa.jetty.util.Container - Started org.openqa.jetty.jetty.Server@3a926c19
 ```
-- If you're going to automate chrome, get the Chrome server from [http://code.google.com/p/chromium/downloads/list](http://code.google.com/p/chromium/downloads/list). Look for a file named chromedriver_win_XXXX.zip, where XXXX is the version number (if you're not on windows, look for appropriately named file). Now extract chromedriver.exe in to c:\selenium. And now your selenium server command becomes: ```java -Dwebdriver.chrome.driver="chromedriver.exe" -jar selenium-server-standalone-2.20.0.jar```
+- If you're going to automate chrome, get the Chrome server from [http://chromedriver.storage.googleapis.com/index.html](http://chromedriver.storage.googleapis.com/index.html). Look for a file named chromedriver_win_XXXX.zip, where XXXX is the version number (if you're not on windows, look for appropriately named file). Now extract chromedriver.exe in to c:\selenium. And now your selenium server command becomes: ```java -Dwebdriver.chrome.driver="chromedriver.exe" -jar selenium-server-standalone-2.20.0.jar```
 
 Installing Selenium::Remote::Driver
 -----------------------------------
