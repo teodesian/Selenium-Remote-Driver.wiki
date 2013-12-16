@@ -19,7 +19,7 @@ To run your existing Selenium::Remote::Driver test suite against PhantomJS, you 
 Performing either of these will give you access to PhantomJS from your existing automation suite. When specifying your capabilities, use "phantomjs":
 
    ```perl
-    my $driver =  Selenium::Remote::Driver->new('browser_name' => "phantomjs");
+    my $driver =  Selenium::Remote::Driver->new("browser_name" => "phantomjs");
    ```
 
 # Caveats
