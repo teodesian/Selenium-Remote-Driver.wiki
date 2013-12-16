@@ -4,6 +4,7 @@
 
 [[Chrome browser automation]]
 
+[[PhantomJS Headless Browser Automation]]
 
 [[Example Snippets]]
 
