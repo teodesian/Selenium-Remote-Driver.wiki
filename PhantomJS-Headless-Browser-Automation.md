@@ -26,4 +26,10 @@ Performing either of these will give you access to PhantomJS from your existing 
 
 Among other things, PhantomJS has known issues with some HTTPS/SSL pages, and it chokes on javascript alerts/prompts/confirmation dialogue boxes. These and other sticking points may arise when trying to run a test that was not intended for a headless browser.
 
+As the option `accept_ssl_certs` from the Webdriver Protocol is not supported, you can archive the same behaviour, by setting an option on the commandline.
+
+   ```bash
+   $ phantomjs --ignore-ssl-errors=true --webdriver=4444
+   ```
+
 [1]: https://github.com/detro/ghostdriver
