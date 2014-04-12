@@ -46,7 +46,7 @@ allows us to "mock" the interaction with WebDriver Server. You'll need
 an older version to properly generate recordings:
 
 ```bash
-$ cpanm MIYAGAWA/LWP-Protocol-PSGI-0.04.tar.gz
+$ cpanm LWP::Protocol::PSGI@0.04
 ```
 
 In regular instances you should be running the tests against the
@@ -57,7 +57,7 @@ WD\_MOCKING\_RECORD to 1, or use the included short test-runner
 script:
 
 ```bash
-$ perl t/bin/generate-recordings.pl
+$ perl t/bin/record.pl
 ```
 
 This will force the unit tests to run tests against the WebDriver
