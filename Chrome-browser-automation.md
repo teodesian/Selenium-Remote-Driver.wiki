@@ -1,4 +1,4 @@
-To automate chrome:
+### automating chrome
 
 - Install the Chrome browser (in default location preferably) 
 - Get the Chrome server from http://code.google.com/p/chromedriver/downloads/list. Look for a file named chromedriver_win_XXXX.zip, where XXXX is the version number (if you're not on windows, look for appropriately named file). 
@@ -7,4 +7,16 @@ To automate chrome:
 - In your script, pass 'browser_name' as 'chrome' for desired capabilities. for e.g.
 ```
 my $driver = new Selenium::Remote::Driver('browser_name' => 'chrome');
+```
+
+### handling ignore-certificate-errors warning
+
+```perl
+my $driver = Selenium::Remote::Driver->new(
+    desired_capabilities => {
+        chromeOptions => {
+            excludeSwitches => [ 'ignore-certificate-errors' ]
+        }
+    }
+);
 ```
