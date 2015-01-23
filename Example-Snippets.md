@@ -64,11 +64,11 @@ sub wait_for_page_to_load
 {
     my ($self, $timeout) = @_;
     my $ret = 0;
-    my $sleeptime = 2000;  # milliseconds
+    my $sleeptime = 2000;  # Milliseconds
 
-    $timeout = (defined $timeout) ? $timeout : 30000 ;
+    $timeout = (defined $timeout) ? $timeout : 30000 ; # Defaults to 30 seconds
     do {
-        sleep ($sleeptime/1000);      # Sleep for the given sleeptime
+        select(undef, undef, undef, $sleeptime / 1000); # Sleep for the given sleeptime
         $timeout = $timeout - $sleeptime;
     } while (($driver->execute_script("return document.readyState") ne 'complete') && ($timeout > 0));
     if ($driver->execute_script("return document.readyState") eq 'complete') {
