@@ -40,15 +40,6 @@ with specific S::R::D questions!
 
 ### Integration Tests
 
-This module uses `LWP::Protocol::PSGI` to facilitate integration
-tests. `LWP::Protocol::PSGI` overrides the LWP HTTP/HTTPS & this
-allows us to "mock" the interaction with WebDriver Server. You'll need
-an older version to properly generate recordings:
-
-```bash
-$ cpanm LWP::Protocol::PSGI@0.04
-```
-
 In regular instances you should be running the tests against the
 mocked recording, which are stored in `t/mock-recordings`. If you're
 adding tests, or changing the test files, we'll need to make new
