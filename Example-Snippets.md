@@ -60,21 +60,20 @@ In the above sample script what you're doing is modifying the DOM & injecting js
 Wait For Page To Load
 ---------------------
 ```
-sub wait_for_page_to_load
-{
-    my ($self, $timeout) = @_;
-    my $ret = 0;
-    my $sleeptime = 2000;  # Milliseconds
+use Selenium::Remote::Driver;
+use Selenium::Waiter qw/wait_until/;
 
-    $timeout = (defined $timeout) ? $timeout : 30000 ; # Defaults to 30 seconds
-    do {
-        select(undef, undef, undef, $sleeptime / 1000); # Sleep for the given sleeptime
-        $timeout = $timeout - $sleeptime;
-    } while (($driver->execute_script("return document.readyState") ne 'complete') && ($timeout > 0));
-    if ($driver->execute_script("return document.readyState") eq 'complete') {
-         $ret = 1;
-    }
-    return $ret;
+my $driver = Selenium::Remote::Driver->new;
+
+$driver->get('https://www.google.com');
+wait_for_page_to_load();
+
+sub wait_for_page_to_load {
+    my ($timeout) = @_;
+    
+    return wait_until { 
+        $driver->execute_script("return document.readyState") eq 'complete' 
+    }, timeout => $timeout;
 }
 ```
 ---------------------------------------------------------------------------------------------
