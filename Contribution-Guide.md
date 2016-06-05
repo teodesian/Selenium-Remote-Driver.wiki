@@ -1,20 +1,4 @@
-Thank you very much for considering contributing to this project. 
-
-### Without Dist::Zilla
-
-This module is managed with `Dist::Zilla`, but if you don't want or
-have `Dist::Zilla`, you can still use `prove` to run the tests:
-
-    $ prove -l
-    $ prove -l t/00-load.t
-
-For more information about contributing without `Dist:Zilla`, see the
-excellent `CONTRIBUTING` documents by [dagolden] and
-[karenetheridge]. Feel free to reach out on the issue tracker here
-with specific S::R::D questions!
-
-[dagolden]: https://github.com/dagolden/Dist-Zilla-PluginBundle-DAGOLDEN/tree/b91de4b729fd7edfd89944830dbea2c93bbd2521
-[karenetheridge]: https://raw.githubusercontent.com/karenetheridge/Acme-LookOfDisapproval/ce76a5e66579cfe3bf64a1db7dbd4b25450e4840/CONTRIBUTING
+Thank you very much for contributing to this project!
 
 ### Code Changes
 
@@ -32,25 +16,39 @@ with specific S::R::D questions!
     reject the pull request until you fix the code.
  3. Also, please update the relevant POD for the changes you're making.
 
+### Integration Tests & Getting Travis CI to pass
+
+In regular instances you should be running the tests against the
+mocked recording, which are stored in `t/mock-recordings`. If you're
+adding tests, or changing the test files, we'll need to make new
+recordings. 
+
+For TravisCI in particular, it uses the Linux recordings, so if you
+only update Windows or Mac ones, the Travis run will fail. If you have
+`docker`, there's a docker-enabled shell script that regenerates the
+recordings either for all of the test suites, or for a single test 
+file:
+
+    $ t/bin/docker-record-linux t/convenience.t
+
 ### POD Changes
 
 1. Please follow the existing structure that we use. For every method,
    please include proper **Description**, **Input**, **Output** and
    **Usage** (example code).
 
-### Integration Tests
+### Without Dist::Zilla
 
-In regular instances you should be running the tests against the
-mocked recording, which are stored in `t/mock-recordings`. If you're
-adding tests, or changing the test files, we'll need to make new
-recordings. You can either set an environment variable
-WD\_MOCKING\_RECORD to 1, or use the included short test-runner
-script:
+This module is managed with `Dist::Zilla`, but if you don't want or
+have `Dist::Zilla`, you can still use `prove` to run the tests:
 
-```bash
-$ perl t/bin/record.pl
-```
+    $ prove -l
+    $ prove -l t/00-load.t
 
-This will force the unit tests to run tests against the WebDriver
-server & also save the traffic (request/response) in
-`t/mock-recordings`.
+For more information about contributing without `Dist:Zilla`, see the
+excellent `CONTRIBUTING` documents by [dagolden] and
+[karenetheridge]. Feel free to reach out on the issue tracker here
+with specific S::R::D questions!
+
+[dagolden]: https://github.com/dagolden/Dist-Zilla-PluginBundle-DAGOLDEN/tree/b91de4b729fd7edfd89944830dbea2c93bbd2521
+[karenetheridge]: https://raw.githubusercontent.com/karenetheridge/Acme-LookOfDisapproval/ce76a5e66579cfe3bf64a1db7dbd4b25450e4840/CONTRIBUTING
